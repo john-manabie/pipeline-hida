@@ -1,0 +1,27 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Standard ignores
+node_modules/
+dist/
+build/
+.env
+__pycache__/
+*.pyc
+
+# Project specific ignores
+resources/**/*.jpg
+resources/**/*.jpeg
+resources/**/*.png
+resources/**/*.mp4
+resources/**/*.mov
+resources/**/*.raw
+output/
+input/
+samples/
