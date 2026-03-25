@@ -25,3 +25,5 @@ resources/**/*.raw
 output/
 input/
 samples/
+media/
+.venv/
