@@ -41,3 +41,39 @@
 ## **次回の作業予定 (ネクストアクション)**:
 - API制限の解除後に、改めて `agent.py` を実行して一連のワークフローが通るかテストする。
 - もし引き続き制限がかかる・不安定なようであれば、CLIベースの実装から Python SDK (`google-generativeai`) ベースへと移行し、自身のAPIキーを明示的に指定して実行する方式へ改修する。
+
+# 進捗状況 (2026-03-30) - Commit: acc7c9b
+
+## **実施内容**:
+GeminiのAPIクォータ制限を回避するため、LLMバックエンドをClaude APIへ切り替え、かつAPIキー未設定時はモックファイルを使うフォールバック機構を実装。パイプライン全体の動作を確認し、動画生成まで通しで成功した。
+
+## **決定事項**:
+
+### **会話：**
+- GeminiのAPIクォータ制限が継続中であったため、「Claudeで代替実行してほしい」という指示を受けた。
+- APIキーが必要なため、「今回は試験なのでAPIキーの設定なしで動かせるようにして、後でAPIキーを設定できるようにしておいてほしい」という方針となった。
+- モックファイル（`resources/mock_responses/geometry.json`）の内容はClaudeが問題文を解析して直接生成し、パイプラインのテストを実施した。
+
+### **主な要件：**
+- `ANTHROPIC_API_KEY` が設定されている場合はClaude APIを呼び出す
+- 未設定の場合は `resources/mock_responses/` 以下のJSONファイルを読み込むモックモードで動作する
+- 切り替えはコードの変更なく環境変数の有無で自動判定する
+
+### **実装の詳細：**
+- `src/llm_client.py` をGemini CLIベースからClaude API（`anthropic` SDK）ベースへ全面書き換え
+  - `call_llm(prompt, mock_name)` が中心関数。`ANTHROPIC_API_KEY` の有無でAPI/モックを自動選択
+  - `ask_for_json()` / `ask_for_python_code()` に `mock_name` 引数を追加
+- `resources/mock_responses/geometry.json` を新規作成
+  - 円に内接する四角形ABCD（AB=6, BC=7, CD=2, DA=3）の問題に対してClaudeが解析・生成
+  - 5ステップの解説アニメーション（円・点・辺の表示 → 辺ラベル → 対角線 → AC長さ → 面積強調）を定義
+- `.venv` に `anthropic` SDK（v0.86.0）を追加インストール
+- `input/sample_geometry.md` をサンプル問題ファイルとして新規作成
+
+### **そのほか：**
+- モックモード起動時は `[llm_client] ANTHROPIC_API_KEY not set — running in mock mode.` とコンソールに表示される
+- 生成動画: `media/videos/generated_scene/480p15/GeometryScene.mp4`（480p15, Manim `-ql` オプション）
+
+## **次回のタスク**:
+- `ANTHROPIC_API_KEY` を設定して本番APIモードでの動作確認を行う
+- エラー自己修正ループ（agent.pyのリトライ処理）のテストと改善
+- 別の問題タイプ（方程式、関数グラフ等）への対応拡張を検討する
