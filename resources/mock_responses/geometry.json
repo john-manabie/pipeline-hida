@@ -1,0 +1,88 @@
+{
+  "points": {
+    "O": [0, 0],
+    "A": [0, 3.5],
+    "B": [-3.0, -1.5],
+    "C": [3.5, 0.4],
+    "D": [2.7, 2.2]
+  },
+  "lines": [
+    ["A", "B"],
+    ["B", "C"],
+    ["C", "D"],
+    ["D", "A"],
+    ["A", "C"]
+  ],
+  "circles": [
+    { "center": "O", "radius": 3.6 }
+  ],
+  "polygons": {
+    "ABCD": {
+      "points": ["A", "B", "C", "D"],
+      "color": "YELLOW"
+    }
+  },
+  "labels": {
+    "lines": {
+      "A-B": "6",
+      "B-C": "7",
+      "C-D": "2",
+      "D-A": "3",
+      "A-C": "\\sqrt{22}"
+    },
+    "points": {
+      "O": "O",
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    }
+  },
+  "explanations": [
+    {
+      "text": "円に内接する四角形 $ABCD$ を考えます。",
+      "show_circles": [0],
+      "show_points": ["O", "A", "B", "C", "D"],
+      "show_lines": ["A-B", "B-C", "C-D", "D-A"],
+      "show_point_labels": ["O", "A", "B", "C", "D"],
+      "show_line_labels": [],
+      "show_polygons": []
+    },
+    {
+      "text": "各辺の長さは $AB=6$, $BC=7$, $CD=2$, $DA=3$ です。",
+      "show_circles": [],
+      "show_points": [],
+      "show_lines": [],
+      "show_point_labels": [],
+      "show_line_labels": ["A-B", "B-C", "C-D", "D-A"],
+      "show_polygons": []
+    },
+    {
+      "text": "対角線 $AC$ を引き、余弦定理を適用します。",
+      "show_circles": [],
+      "show_points": [],
+      "show_lines": ["A-C"],
+      "show_point_labels": [],
+      "show_line_labels": [],
+      "show_polygons": []
+    },
+    {
+      "text": "内接四角形では対角の和が $180°$ なので $\\cos\\angle CDA = -\\cos\\angle ABC$ が成立。連立すると $AC = \\sqrt{22}$ となります。",
+      "show_circles": [],
+      "show_points": [],
+      "show_lines": [],
+      "show_point_labels": [],
+      "show_line_labels": ["A-C"],
+      "show_polygons": []
+    },
+    {
+      "text": "四角形 $ABCD$ の面積は $S = 6\\sqrt{7}$ です。",
+      "show_circles": [],
+      "show_points": [],
+      "show_lines": [],
+      "show_point_labels": [],
+      "show_line_labels": [],
+      "show_polygons": ["ABCD"]
+    }
+  ]
+}
