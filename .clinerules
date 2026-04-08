@@ -1,0 +1,4 @@
+# 運用ルール
+- プロジェクトの初期化や進捗記録には、`project-ops/SKILL.md` に定義された [project-ops] スキルを厳守すること。
+- プロジェクト開始時には必ず `loading-projects/SKILL.md` の [loading-projects] 手順を実行し、環境同期と状況把握を行うこと。
+- 進捗ログは `Documents/procedure.md` に集約し、既存のテンプレートを維持せよ。

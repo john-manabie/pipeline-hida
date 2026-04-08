@@ -1,0 +1,58 @@
+{
+  "type": "geometry",
+  "points": {
+    "A": [0, 4],
+    "B": [0, 0],
+    "C": [6, 0],
+    "P": [3, 0]
+  },
+  "lines": [
+    ["A", "B"],
+    ["B", "C"],
+    ["A", "C"]
+  ],
+  "polygons": {
+    "APC": {
+      "points": ["A", "P", "C"],
+      "color": "YELLOW"
+    }
+  },
+  "labels": {
+    "points": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "P": "P"
+    },
+    "lines": {
+      "A-B": "4\\text{cm}",
+      "B-C": "6\\text{cm}"
+    }
+  },
+  "explanations": [
+    {
+      "text": "点PがBを過ぎてBC上を動く。$x$はAからの合計移動距離（$4 \\leq x \\leq 10$）",
+      "show_points": ["A", "B", "C"],
+      "show_lines": ["A-B", "B-C", "A-C"],
+      "show_point_labels": ["A", "B", "C"],
+      "show_line_labels": ["A-B", "B-C"],
+      "show_polygons": []
+    },
+    {
+      "text": "$\\triangle APC$：底辺 $= PC = 10-x$、高さ $= AB = 4$",
+      "show_points": ["P"],
+      "show_lines": [],
+      "show_point_labels": ["P"],
+      "show_line_labels": [],
+      "show_polygons": ["APC"]
+    },
+    {
+      "text": "面積 $y = \\frac{1}{2} \\times (10-x) \\times 4 = -2x+20$（$4 \\leq x \\leq 10$）",
+      "show_points": [],
+      "show_lines": [],
+      "show_point_labels": [],
+      "show_line_labels": [],
+      "show_polygons": []
+    }
+  ]
+}

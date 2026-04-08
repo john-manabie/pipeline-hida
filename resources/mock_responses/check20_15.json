@@ -1,0 +1,64 @@
+{
+  "type": "function_graph",
+  "axes_config": { "x_range": [-1, 8], "y_range": [-2, 8], "x_step": 1, "y_step": 1 },
+  "functions": [
+    {
+      "expr": "(5 - 1)*x / (4 - 0) + 1",
+      "color": "BLUE",
+      "label": "\\ell_A",
+      "x_range": [-0.5, 5],
+      "label_side": "end"
+    },
+    {
+      "expr": "(2 - 1)*x / (6 - 0) + 1",
+      "color": "RED",
+      "label": "\\ell_B",
+      "x_range": [-0.5, 7],
+      "label_side": "end"
+    }
+  ],
+  "points": {
+    "A": [4, 5],
+    "B": [6, 2],
+    "I": [0, 1]
+  },
+  "labels": {
+    "points": {
+      "A": "A(4,\\ 5)",
+      "B": "B(6,\\ 2)",
+      "I": "b=1"
+    }
+  },
+  "explanations": [
+    {
+      "text": "直線 $y=ax+b$ が線分 $AB$ と交わるときの $a$ の範囲を求める。",
+      "show_functions": [],
+      "show_points": ["A", "B"],
+      "show_labels": ["A", "B"]
+    },
+    {
+      "text": "切片 $b$ を固定（例：$b=1$）して、支点 $(0, b)$ を中心に直線を回転させるイメージ。",
+      "show_functions": [],
+      "show_points": ["I"],
+      "show_labels": ["I"]
+    },
+    {
+      "text": "点Aを通るとき：$5 = 4a+b$ → $a = \\frac{5-b}{4}$（傾き最大）",
+      "show_functions": [0],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "点Bを通るとき：$2 = 6a+b$ → $a = \\frac{2-b}{6}$（傾き最小）",
+      "show_functions": [1],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "よって $\\frac{2-b}{6} \\leq a \\leq \\frac{5-b}{4}$",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": []
+    }
+  ]
+}

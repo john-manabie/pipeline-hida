@@ -1,0 +1,66 @@
+{
+  "type": "function_graph",
+  "axes_config": { "x_range": [-1, 7], "y_range": [-1, 12], "x_step": 1, "y_step": 2 },
+  "functions": [
+    {
+      "expr": "-2*x + 10",
+      "color": "BLUE",
+      "label": "y=-2x+10",
+      "x_range": [-0.5, 5.5],
+      "label_side": "start"
+    },
+    {
+      "expr": "x + 1",
+      "color": "RED",
+      "label": "y=x+1",
+      "x_range": [-0.5, 6],
+      "label_side": "end"
+    }
+  ],
+  "points": {
+    "E": [0, 10],
+    "F": [0, 1],
+    "G": [3, 4]
+  },
+  "shaded_polygon": ["E", "F", "G"],
+  "labels": {
+    "points": {
+      "E": "(0,\\ 10)",
+      "F": "(0,\\ 1)",
+      "G": "(3,\\ 4)"
+    }
+  },
+  "annotations": [
+    { "type": "brace", "from": "F", "to": "E", "direction": "LEFT", "label": "9" },
+    { "type": "dashed_line", "from": "G", "to": "F" }
+  ],
+  "explanations": [
+    {
+      "text": "y軸上の辺を底辺にして面積を求めます。",
+      "show_functions": [0, 1],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "y切片：$E(0, 10)$、$F(0, 1)$ → 底辺 $= 10-1 = 9$",
+      "show_functions": [],
+      "show_points": ["E", "F"],
+      "show_labels": ["E", "F"],
+      "show_annotations": [0]
+    },
+    {
+      "text": "連立方程式で交点 $G(3, 4)$ → 高さ $= 3$（x座標）",
+      "show_functions": [],
+      "show_points": ["G"],
+      "show_labels": ["G"],
+      "show_annotations": [1]
+    },
+    {
+      "text": "面積 $= \\frac{1}{2} \\times 9 \\times 3 = \\frac{27}{2}$",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": [],
+      "show_shaded": true
+    }
+  ]
+}

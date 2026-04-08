@@ -1,0 +1,56 @@
+{
+  "type": "function_graph",
+  "axes_config": { "x_range": [0, 6], "y_range": [0, 45], "x_step": 1, "y_step": 5 },
+  "functions": [
+    {
+      "expr": "12*x",
+      "color": "BLUE",
+      "label": "y=12x",
+      "x_range": [0, 2.5],
+      "label_side": "end"
+    },
+    {
+      "expr": "4*x + 20",
+      "color": "BLUE",
+      "label": "y=4x+20",
+      "x_range": [2.5, 5],
+      "label_side": "end"
+    }
+  ],
+  "points": {
+    "M": [2.5, 30],
+    "E": [5, 40]
+  },
+  "labels": {
+    "points": {
+      "M": "\\left(\\frac{5}{2},\\ 30\\right)",
+      "E": "(5,\\ 40)"
+    }
+  },
+  "explanations": [
+    {
+      "text": "$x$ と $y$ の関係をグラフに表す（折れ線グラフ）",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "$0 \\leq x \\leq \\frac{5}{2}$ のとき $y = 12x$（台形の片方が伸びる）",
+      "show_functions": [0],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "$x = \\frac{5}{2}$ で点Qが点Cに到達 → 折れ曲がる",
+      "show_functions": [],
+      "show_points": ["M"],
+      "show_labels": ["M"]
+    },
+    {
+      "text": "$\\frac{5}{2} \\leq x \\leq 5$ のとき $y = 4x+20$（傾きがゆるやかに）",
+      "show_functions": [1],
+      "show_points": ["E"],
+      "show_labels": ["E"]
+    }
+  ]
+}

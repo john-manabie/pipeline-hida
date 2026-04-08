@@ -1,0 +1,72 @@
+{
+  "type": "function_graph",
+  "axes_config": { "x_range": [-5, 10], "y_range": [-1, 14], "x_step": 2, "y_step": 2 },
+  "functions": [
+    {
+      "expr": "2*x + 6",
+      "color": "BLUE",
+      "label": "y=2x+6",
+      "x_range": [-4, 5],
+      "label_side": "end"
+    },
+    {
+      "expr": "-1.5*x + 12",
+      "color": "RED",
+      "label": "y=-\\frac{3}{2}x+12",
+      "x_range": [-0.5, 8.5],
+      "label_side": "start"
+    }
+  ],
+  "points": {
+    "A": [-3, 0],
+    "B": [8, 0],
+    "C": [1.714, 9.429]
+  },
+  "shaded_polygon": ["A", "B", "C"],
+  "labels": {
+    "points": {
+      "A": "(-3,\\ 0)",
+      "B": "(8,\\ 0)",
+      "C": "\\left(\\frac{12}{7},\\ \\frac{66}{7}\\right)"
+    }
+  },
+  "annotations": [
+    { "type": "dashed_line", "from": "C", "to": "A" },
+    { "type": "brace", "from": "A", "to": "B", "direction": "DOWN", "label": "11" }
+  ],
+  "explanations": [
+    {
+      "text": "影の三角形の面積を求めます。",
+      "show_functions": [0, 1],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "$y=0$ を代入して x 切片を求めます。$A(-3,0)$、$B(8,0)$",
+      "show_functions": [],
+      "show_points": ["A", "B"],
+      "show_labels": ["A", "B"]
+    },
+    {
+      "text": "底辺の長さ $= 8-(-3) = 11$",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": [],
+      "show_annotations": [1]
+    },
+    {
+      "text": "連立して交点 $C\\left(\\frac{12}{7}, \\frac{66}{7}\\right)$ → 高さ $= \\frac{66}{7}$",
+      "show_functions": [],
+      "show_points": ["C"],
+      "show_labels": ["C"],
+      "show_annotations": [0]
+    },
+    {
+      "text": "面積 $= \\frac{1}{2} \\times 11 \\times \\frac{66}{7} = \\frac{363}{7}$",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": [],
+      "show_shaded": true
+    }
+  ]
+}

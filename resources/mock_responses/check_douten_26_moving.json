@@ -1,0 +1,54 @@
+{
+  "type": "moving_point_geometry",
+  "fixed_points": {
+    "A": [1, 5],
+    "B": [0, 0],
+    "C": [9, 0],
+    "D": [7, 5]
+  },
+  "lines": [
+    ["A", "B"],
+    ["B", "C"],
+    ["C", "D"],
+    ["A", "D"]
+  ],
+  "fixed_labels": {
+    "points": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "lines": {
+      "B-C": "9\\text{cm}",
+      "A-D": "6\\text{cm}"
+    }
+  },
+  "moving_point": {
+    "name": "P",
+    "color": "RED",
+    "start": "B"
+  },
+  "dynamic_polygon": {
+    "vertices": ["A", "B", "P"],
+    "color": "YELLOW"
+  },
+  "stops": [
+    {
+      "position": "B",
+      "text": "台形ABCDで点PがBからCへ動く。$\\triangle ABP$の面積を $y$ とする",
+      "pause": 2.0
+    },
+    {
+      "position": [4.5, 0],
+      "text": "P on BC：底辺 $= BP = x$、高さ $= 5$（台形の高さ）、面積 $y = \\frac{5}{2}x$",
+      "show_polygon": true,
+      "pause": 3.0
+    },
+    {
+      "position": "C",
+      "text": "P が C に到達（$x=9$、$y = \\frac{45}{2}$）",
+      "pause": 2.5
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "type": "moving_point_geometry",
+  "fixed_points": {
+    "A": [0, 4],
+    "B": [0, 0],
+    "C": [6, 0]
+  },
+  "lines": [
+    ["A", "B"],
+    ["B", "C"],
+    ["A", "C"]
+  ],
+  "fixed_labels": {
+    "points": {
+      "A": "A",
+      "B": "B",
+      "C": "C"
+    },
+    "lines": {
+      "A-B": "4\\text{cm}",
+      "B-C": "6\\text{cm}"
+    }
+  },
+  "moving_point": {
+    "name": "P",
+    "color": "RED",
+    "start": "A"
+  },
+  "dynamic_polygon": {
+    "vertices": ["A", "P", "C"],
+    "color": "YELLOW"
+  },
+  "stops": [
+    {
+      "position": "A",
+      "text": "直角三角形ABCで点PがA→B→Cと動く。$\\triangle APC$の面積を $y$ とする",
+      "pause": 2.0
+    },
+    {
+      "position": [0, 2],
+      "text": "P on AB：底辺 $= AP = x$、高さ $= BC = 6$、面積 $y = 3x$",
+      "show_polygon": true,
+      "pause": 3.0
+    },
+    {
+      "position": "B",
+      "text": "P が B に到達（$x=4$、$y=12$）。次は辺BC上へ",
+      "pause": 2.0
+    },
+    {
+      "position": [3, 0],
+      "text": "P on BC：底辺 $= PC = 10-x$、高さ $= AB = 4$、面積 $y = -2x+20$",
+      "pause": 3.0
+    },
+    {
+      "position": "C",
+      "text": "P が C に到達（$x=10$、$y=0$）。面積は再びゼロ",
+      "pause": 2.5
+    }
+  ]
+}
