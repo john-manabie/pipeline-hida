@@ -26,20 +26,17 @@
   - 四隅の頂点 → `[above left=3pt]` / `[above right=3pt]` / `[below left=3pt]` / `[below right=3pt]`
 - 複数のラベルが同一辺に近接する場合は `xshift` または `yshift` で互いに離してください。
 
-### 寸法アノテーション（ブレース・矢印）
+### 寸法アノテーション（ブレース・矢印）の汎用ルール
 
-- 辺の長さを示すブレース・矢印は、**図形の外側**に配置してください。内部に通すと他の要素と交差します。
-  - 縦辺のブレース → 図形の左辺の外側または右辺の外側
-  - 横辺のブレース → 図形の上側または下側
-- **ブレースの方向（`mirror` オプション）のルール**（パスの進行方向に対して bump が左側に出るのがデフォルト）:
-  - 左側ブレース（下から上: `(x,0)--(x,h)`）: **`mirror` なし** → bump が LEFT（図形の外側）✅
-  - 右側ブレース（下から上: `(x,0)--(x,h)`）: **`mirror` あり** → bump が RIGHT（図形の外側）✅
-  - 上側ブレース（左から右: `(0,y)--(w,y)`）: **`mirror` あり** → bump が UP（図形の外側）✅
-  - 下側ブレース（左から右: `(0,y)--(w,y)`）: **`mirror` なし** → bump が DOWN（図形の外側）✅
-- ブレースの起点は図形の輪郭から最低 **0.3 以上**離した座標を使用してください。
-  - 例: 図形左端が `x=0` の縦ブレース → `x=-0.4` に配置
-  - 例: 図形下端が `y=0` の横ブレース → `y=-0.5` に配置
-- ブレースのノードラベルには `left=8pt` または `above=6pt` などで読みやすい間隔を確保してください。
+- ブレースや矢印は必ず**図形の外側**に配置してください。図形の上下左右だけでなく、斜めなどあらゆる方向の辺に対応するため、以下の原則（相対シフト）に従って描画してください。
+- **`raise` オプションによる配置**:
+  - 絶対座標をずらして描く（`x=-0.4`など）のは禁止です。図形の本来の頂点座標 `(A) -- (B)` をそのまま使い、`decoration={brace, amplitude=6pt, raise=8pt}` のように `raise` オプションを用いてパス全体を外側へシフトさせてください。
+- **`mirror` オプションの切り替え法則**:
+  - TikZのパスは進行ベクトル（始点から終点）に対して、デフォルトで「左側」にブレースの出っ張り（bump）と `raise` シフトが向きます。
+  - 進行ベクトルに対して図形の「外側」が**左側**にある場合:
+    → **`mirror` なし** を使用します。付属するノードは `[midway, sloped, above=14pt]` を指定して浮かせます。
+  - 進行ベクトルに対して図形の「外側」が**右側**にある場合:
+    → **`mirror` あり** を指定します（ブレースが反転し、右側へシフトします）。付属するノードは `[midway, sloped, below=14pt]` を指定して浮かせます。
 
 ### 高さ・垂線のアノテーション
 
@@ -100,14 +97,14 @@
   \node[right=4pt]       at (C) {$C$};
   \node[left=4pt, blue]  at (P) {$P$};
 
-  %% 左側ブレース: mirror なし（下から上の方向 → bump が LEFT）
-  \draw[decorate, decoration={brace, amplitude=6pt}]
-    (-0.5,3) -- (-0.5,6)
-    node[midway, left=8pt] {$AP=x$};
+  %% 左側辺(下から上方向)のブレース: 進行方向↑に対して外側は左なので mirror なし
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt}]
+    (P) -- (A)
+    node[midway, sloped, above=14pt] {$AP=x$};
 
-  \draw[decorate, decoration={brace, amplitude=6pt}]
-    (-0.5,0) -- (-0.5,3)
-    node[midway, left=8pt] {$PB$};
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt}]
+    (B) -- (P)
+    node[midway, sloped, above=14pt] {$PB$};
 
   %% 面積ラベル（重心付近）
   \node[blue, font=\small] at (3.2,3.2) {$\triangle APC$};
