@@ -47,6 +47,11 @@ def ask_for_json(prompt: str, mock_name: str = "geometry.json") -> str:
     return res.strip()
 
 
+def is_mock_mode() -> bool:
+    """Returns True when no ANTHROPIC_API_KEY is set (mock/offline mode)."""
+    return _USE_MOCK
+
+
 def ask_for_python_code(prompt: str, mock_name: str = "scene.py") -> str:
     """Gets Python code from LLM and cleans up markdown blocks."""
     res = call_llm(prompt, mock_name=mock_name)
