@@ -1,0 +1,22 @@
+{
+  "type": "function_graph",
+  "axes_config": {
+    "x_range": [
+      -5,
+      5
+    ],
+    "y_range": [
+      -5,
+      5
+    ],
+    "x_step": 1,
+    "y_step": 1
+  },
+  "functions": [
+    {
+      "expr": "0.5*x - 2",
+      "color": "BLUE",
+      "label": "y=x/2-2"
+    }
+  ]
+}

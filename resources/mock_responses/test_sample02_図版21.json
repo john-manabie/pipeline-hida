@@ -1,0 +1,66 @@
+{
+  "type": "function_graph",
+  "axes_config": { "x_range": [-1, 10], "y_range": [-1, 14], "x_step": 2, "y_step": 2 },
+  "functions": [
+    {
+      "expr": "2*x + 6",
+      "color": "BLUE",
+      "label": "y=2x+6",
+      "x_range": [-3.5, 4],
+      "label_side": "end"
+    },
+    {
+      "expr": "-1.5*x + 12",
+      "color": "RED",
+      "label": "y=-\\frac{3}{2}x+12",
+      "x_range": [-0.5, 8.5],
+      "label_side": "start"
+    }
+  ],
+  "points": {
+    "P": [0, 6],
+    "Q": [0, 12],
+    "R": [1.714, 9.429]
+  },
+  "shaded_polygon": ["P", "Q", "R"],
+  "labels": {
+    "points": {
+      "P": "(0,\\ 6)",
+      "Q": "(0,\\ 12)",
+      "R": "\\left(\\frac{12}{7},\\ \\frac{66}{7}\\right)"
+    }
+  },
+  "annotations": [
+    { "type": "brace", "from": "P", "to": "Q", "direction": "LEFT", "label": "6" },
+    { "type": "dashed_line", "from": "R", "to": "P" }
+  ],
+  "explanations": [
+    {
+      "text": "2直線と y 軸で作られる三角形の面積を求めます。",
+      "show_functions": [0, 1],
+      "show_points": [],
+      "show_labels": []
+    },
+    {
+      "text": "y切片：$P(0, 6)$、$Q(0, 12)$ → 底辺 $= 12-6 = 6$",
+      "show_functions": [],
+      "show_points": ["P", "Q"],
+      "show_labels": ["P", "Q"],
+      "show_annotations": [0]
+    },
+    {
+      "text": "連立して交点 $R\\left(\\frac{12}{7}, \\frac{66}{7}\\right)$ → 高さ $= \\frac{12}{7}$（x座標）",
+      "show_functions": [],
+      "show_points": ["R"],
+      "show_labels": ["R"],
+      "show_annotations": [1]
+    },
+    {
+      "text": "面積 $= \\frac{1}{2} \\times 6 \\times \\frac{12}{7} = \\frac{36}{7}$",
+      "show_functions": [],
+      "show_points": [],
+      "show_labels": [],
+      "show_shaded": true
+    }
+  ]
+}

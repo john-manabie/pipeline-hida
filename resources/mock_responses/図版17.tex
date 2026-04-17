@@ -1,0 +1,14 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=0.5, >=Stealth]
+  \draw[->, thick, gray] (-5,0) -- (6,0) node[right] {$x$};
+  \draw[->, thick, gray] (0,-5) -- (0,6) node[above] {$y$};
+  \node[below left] at (0,0) {O};
+  \draw[thick, blue, domain=-4:4] plot (\x, {1*\x + 1});
+\draw[thick, red, domain=-4:4] plot (\x, {-0.5*\x});
+\draw[thick, green, domain=-4:4] plot (\x, {-2});
+\end{tikzpicture}
+\end{document}

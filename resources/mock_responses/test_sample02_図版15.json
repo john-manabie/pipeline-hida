@@ -1,0 +1,16 @@
+{
+  "type": "function_graph",
+  "axes_config": {
+    "x_range": [
+      -5,
+      5
+    ],
+    "y_range": [
+      -5,
+      5
+    ],
+    "x_step": 1,
+    "y_step": 1
+  },
+  "functions": []
+}

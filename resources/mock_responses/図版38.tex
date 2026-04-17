@@ -1,0 +1,56 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing}
+\begin{document}
+\begin{tikzpicture}[scale=0.8, >=Stealth]
+
+  %% 座標定義
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (9,0);
+  \coordinate (A) at (2,5); 
+  \coordinate (D) at (8,5); 
+  
+  %% 図形の輪郭
+  \draw[thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  
+  %% 頂点の点
+  \fill (A) circle (2.5pt);
+  \fill (B) circle (2.5pt);
+  \fill (C) circle (2.5pt);
+  \fill (D) circle (2.5pt);
+  
+  %% 頂点ラベル（外側に配置）
+  \node[above left=3pt] at (A) {$A$};
+  \node[below left=3pt] at (B) {$B$};
+  \node[below right=3pt] at (C) {$C$};
+  \node[above right=3pt] at (D) {$D$};
+
+  %% 左辺（下→上）: B -> A 
+  %% 進行方向↑に対して左側（外側）なので mirror なし
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt}]
+    (B) -- (A) node[midway, sloped, above=14pt] {6cm};
+
+  %% 下辺（左→右）: B -> C
+  %% 進行方向→に対して右側（外側）なので mirror あり
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt, mirror}]
+    (B) -- (C) node[midway, sloped, below=14pt] {9cm};
+
+  %% 右辺（下→上）: C -> D
+  %% 進行方向↑に対して右側（外側）なので mirror あり
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt, mirror}]
+    (C) -- (D) node[midway, sloped, below=14pt] {4cm};
+
+  %% 上辺（左→右）: A -> D
+  %% 進行方向→に対して左側（外側）なので mirror なし
+  \draw[decorate, decoration={brace, amplitude=6pt, raise=8pt}]
+    (A) -- (D) node[midway, sloped, above=14pt] {6cm};
+
+  %% 高さアノテーション（破線）
+  \coordinate (H) at (2,0);
+  \draw[dashed, gray, thin] (A) -- (H);
+  \draw (2.3,0) -- (2.3,0.3) -- (2,0.3); %%直角
+  \draw[<->, gray, thin] (-0.5,0) -- (-0.5,5) node[midway, left=3pt] {5cm};
+
+\end{tikzpicture}
+\end{document}

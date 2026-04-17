@@ -1,0 +1,12 @@
+\documentclass[tikz,border=12pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[scale=0.5, >=Stealth]
+  \draw[->, thick, gray] (-5,0) -- (6,0) node[right] {$x$};
+  \draw[->, thick, gray] (0,-5) -- (0,6) node[above] {$y$};
+  \node[below left] at (0,0) {O};
+  \draw[thick, magenta] (0,0) -- (4,4) -- (8,0) -- cycle;
+\end{tikzpicture}
+\end{document}
